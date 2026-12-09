@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Itadaki — Analyse Nutritionnelle IA</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="container topbar-inner">
+        <div class="brand">
+            <div class="brand-logo" aria-hidden="true">🍱</div>
+            <div>
+                <h1>Itadaki <span class="brand-jp">いただきます</span></h1>
+                <p class="brand-subtitle">Analyse nutritionnelle d'assiettes par IA multimodale &amp; suivi d'habitudes saines</p>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            <button id="ai-status-pill" class="status-pill status-loading" type="button" title="Cliquez pour rafraîchir le statut Ollama">
+                <span class="status-dot"></span>
+                <span id="ai-status-text">Vérification Ollama…</span>
+            </button>
+            <a class="nav-link" href="/swagger-ui.html" target="_blank" rel="noopener">Swagger API</a>
+            <a class="nav-link" href="/h2-console" target="_blank" rel="noopener">Console H2</a>
+        </div>
+    </div>
+</header>
+
+<nav class="tabbar">
+    <div class="container tabbar-inner" role="tablist">
+        <button class="tab-btn active" data-tab="analyze" role="tab" aria-selected="true">
+            📸 Analyser un plat
+        </button>
+        <button class="tab-btn" data-tab="history" role="tab" aria-selected="false">
+            🗂️ Historique des repas <span id="history-count-badge" class="badge-pill">0</span>
+        </button>
+        <button class="tab-btn" data-tab="evolution" role="tab" aria-selected="false">
+            📈 Évolution &amp; Objectifs
+        </button>
+    </div>
+</nav>
+
+<main class="container main-content">
+    <!-- Toast notification container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- Daily summary strip always visible -->
+    <section class="today-strip card">
+        <div class="today-strip-header">
+            <div>
+                <span class="eyebrow">Bilan du jour</span>
+                <h2 id="today-calories-headline">0 / 2000 kcal</h2>
+            </div>
+            <div class="today-kpis">
+                <div class="mini-kpi">
+                    <span class="mini-kpi-label">Glucides</span>
+                    <strong id="today-carbs">0 / 250 g</strong>
+                </div>
+                <div class="mini-kpi">
+                    <span class="mini-kpi-label">Lipides</span>
+                    <strong id="today-lipids">0 / 70 g</strong>
+                </div>
+                <div class="mini-kpi">
+                    <span class="mini-kpi-label">Protéines</span>
+                    <strong id="today-proteins">0 / 90 g</strong>
+                </div>
+                <div class="mini-kpi">
+                    <span class="mini-kpi-label">Repas</span>
+                    <strong id="today-meals-count">0</strong>
+                </div>
+            </div>
+        </div>
+        <div class="progress-track">
+            <div id="today-progress-bar" class="progress-fill" style="width: 0%"></div>
+        </div>
+    </section>
+
+    <!-- TAB 1: ANALYZE -->
+    <section id="tab-analyze" class="tab-panel active">
+        <div class="grid-2">
+            <div class="card">
+                <h2>Téléverser une photo d'assiette</h2>
+                <p class="muted">L'IA analyse la photo pour identifier le plat, ses ingrédients, les macronutriments et les calories.</p>
+
+                <form id="upload-form" class="stack-md">
+                    <label id="dropzone" class="dropzone" for="image-input">
+                        <input id="image-input" name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+                        <div id="dropzone-placeholder" class="dropzone-placeholder">
+                            <div class="dropzone-icon">📷</div>
+                            <strong>Cliquez ou déposez une photo ici</strong>
+                            <span>JPEG, PNG, WEBP ou GIF — max 15 Mo</span>
+                        </div>
+                        <img id="image-preview" class="image-preview hidden" alt="Aperçu de l'assiette">
+                    </label>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="meal-type-input">Moment du repas</label>
+                            <select id="meal-type-input" name="mealType">
+                                <option value="">Automatique (selon l'heure)</option>
+                                <option value="BREAKFAST">Petit-déjeuner</option>
+                                <option value="LUNCH">Déjeuner</option>
+                                <option value="DINNER">Dîner</option>
+                                <option value="SNACK">En-cas</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="consumed-at-input">Date et heure</label>
+                            <input id="consumed-at-input" name="consumedAt" type="datetime-local">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes-input">Notes personnelles (optionnel)</label>
+                        <input id="notes-input" name="notes" type="text" maxlength="1000" placeholder="Ex : Déjeuner maison, sans sauce ajoutée">
+                    </div>
+
+                    <div class="provider-box">
+                        <div class="form-group">
+                            <label for="ai-provider-select">Moteur d'analyse IA</label>
+                            <select id="ai-provider-select" name="provider">
+                                <option value="OLLAMA">IA locale — Ollama (gemma3:4b)</option>
+                                <option value="GROQ">API Groq — qwen/qwen3.8-27b</option>
+                            </select>
+                        </div>
+                        <div id="groq-config-panel" class="groq-key-panel hidden">
+                            <div class="groq-key-status">
+                                <span id="groq-key-badge" class="tag tag-amber">Clé Groq absente (.env)</span>
+                                <span class="muted">Modèle : <strong id="groq-model-label">qwen/qwen3.8-27b</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button id="analyze-submit-btn" class="btn btn-primary" type="submit">
+                            ✨ Analyser l'assiette avec l'IA
+                        </button>
+                        <button id="reset-upload-btn" class="btn btn-ghost" type="button">
+                            Réinitialiser
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card" id="latest-result-card">
+                <div id="latest-result-empty" class="empty-state">
+                    <div class="empty-icon">🍽️</div>
+                    <h3>Aucune analyse récente affichée</h3>
+                    <p class="muted">Téléversez une photo d'assiette à gauche pour obtenir une estimation nutritionnelle détaillée, ou consultez vos repas précédents dans l'onglet Historique.</p>
+                </div>
+                <div id="latest-result-content" class="hidden"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TAB 2: HISTORY -->
+    <section id="tab-history" class="tab-panel">
+        <div class="card stack-md">
+            <div class="section-header">
+                <div>
+                    <h2>Historique des repas &amp; photos</h2>
+                    <p class="muted">Consultez vos photos téléversées, les calories ingérées et l'historique complet des analyses et corrections.</p>
+                </div>
+                <button id="refresh-history-btn" class="btn btn-secondary" type="button">↻ Actualiser</button>
+            </div>
+
+            <form id="history-filter-form" class="filter-bar">
+                <div class="form-group">
+                    <label for="filter-from">Du</label>
+                    <input id="filter-from" type="date">
+                </div>
+                <div class="form-group">
+                    <label for="filter-to">Au</label>
+                    <input id="filter-to" type="date">
+                </div>
+                <div class="form-group">
+                    <label for="filter-meal-type">Type de repas</label>
+                    <select id="filter-meal-type">
+                        <option value="">Tous</option>
+                        <option value="BREAKFAST">Petit-déjeuner</option>
+                        <option value="LUNCH">Déjeuner</option>
+                        <option value="DINNER">Dîner</option>
+                        <option value="SNACK">En-cas</option>
+                    </select>
+                </div>
+                <div class="filter-actions">
+                    <button class="btn btn-primary" type="submit">Filtrer</button>
+                    <button id="filter-reset-btn" class="btn btn-ghost" type="button">Effacer</button>
+                </div>
+            </form>
+
+            <div id="meals-grid" class="meals-grid"></div>
+        </div>
+    </section>
+
+    <!-- TAB 3: EVOLUTION & GOALS -->
+    <section id="tab-evolution" class="tab-panel">
+        <div class="stack-lg">
+            <div class="card stack-md">
+                <div class="section-header">
+                    <div>
+                        <h2>Évolution nutritionnelle</h2>
+                        <p class="muted">Suivez vos apports quotidiens et votre régularité par rapport à vos objectifs.</p>
+                    </div>
+                    <div class="period-controls">
+                        <div class="period-switch" role="group" aria-label="Période">
+                            <button class="btn btn-chip active" data-days="7" type="button">7 jours</button>
+                            <button class="btn btn-chip" data-days="14" type="button">14 jours</button>
+                            <button class="btn btn-chip" data-days="30" type="button">30 jours</button>
+                        </div>
+                        <button id="refresh-evolution-btn" class="btn btn-secondary" type="button">↻ Actualiser</button>
+                    </div>
+                </div>
+
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <span class="kpi-label">Repas enregistrés</span>
+                        <strong id="evo-total-meals" class="kpi-value">0</strong>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">Total calories période</span>
+                        <strong id="evo-total-calories" class="kpi-value">0 kcal</strong>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">Moyenne / jour actif</span>
+                        <strong id="evo-avg-calories" class="kpi-value">0 kcal</strong>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">Macros moy. / jour</span>
+                        <strong id="evo-avg-macros" class="kpi-value">G 0g · L 0g · P 0g</strong>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">Score santé moyen</span>
+                        <strong id="evo-avg-health" class="kpi-value">—</strong>
+                    </div>
+                </div>
+
+                <div class="chart-wrapper">
+                    <h3>Calories quotidiennes vs objectif</h3>
+                    <div id="calories-chart" class="chart-box"></div>
+                </div>
+
+                <div class="goals-progress-grid" id="evo-today-goals-progress"></div>
+
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Repas</th>
+                            <th>Calories</th>
+                            <th>Glucides</th>
+                            <th>Lipides</th>
+                            <th>Protéines</th>
+                            <th>Objectif</th>
+                            <th>Note santé</th>
+                        </tr>
+                        </thead>
+                        <tbody id="evolution-table-body"></tbody>
+                    </table>
+                </div>
+
+                <div>
+                    <h3>Repas pris sur la période</h3>
+                    <div id="evo-period-meals" class="evo-meals-list"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Objectifs nutritionnels quotidiens</h2>
+                <p class="muted">Ajustez vos cibles quotidiennes pour adapter les barres de progression et les graphiques.</p>
+                <form id="goals-form" class="goals-grid">
+                    <div class="form-group">
+                        <label for="goal-calories">Calories (kcal)</label>
+                        <input id="goal-calories" type="number" step="10" min="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="goal-carbs">Glucides (g)</label>
+                        <input id="goal-carbs" type="number" step="1" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="goal-lipids">Lipides (g)</label>
+                        <input id="goal-lipids" type="number" step="1" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="goal-proteins">Protéines (g)</label>
+                        <input id="goal-proteins" type="number" step="1" min="1" required>
+                    </div>
+                    <div class="goals-submit">
+                        <button class="btn btn-primary" type="submit">Enregistrer les objectifs</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Meal detail / correction modal -->
+<div id="meal-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-dialog card">
+        <div class="modal-header">
+            <h2 id="modal-title">Détail du repas</h2>
+            <button id="modal-close-btn" class="btn-icon" type="button" aria-label="Fermer">✕</button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+    </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
