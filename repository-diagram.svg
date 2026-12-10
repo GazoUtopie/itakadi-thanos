@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="820" viewBox="0 0 1500 820" role="img" aria-labelledby="title description">
+  <title id="title">Itadaki repository structure</title>
+  <desc id="description">Repository structure showing service dependencies, repository interfaces, domain entities, and H2 persistence.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#52647a"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #172b4d; }
+      .title { font-size: 30px; font-weight: 700; }
+      .subtitle { font-size: 14px; fill: #52647a; }
+      .package { fill: #f7f9fc; stroke: #9aabc0; stroke-width: 1.5; rx: 12; }
+      .package-title { font-size: 18px; font-weight: 700; fill: #36506e; }
+      .node { fill: #fff; stroke: #52647a; stroke-width: 1.5; rx: 8; }
+      .repository { fill: #f2f7ff; stroke: #5279ad; stroke-width: 1.6; rx: 8; }
+      .entity { fill: #eef8f1; stroke: #528463; stroke-width: 1.5; rx: 8; }
+      .database { fill: #fff8e8; stroke: #b89045; stroke-width: 1.5; }
+      .stereotype { font-size: 11px; fill: #62758a; }
+      .name { font-size: 16px; font-weight: 700; }
+      .detail { font-size: 12px; fill: #52647a; }
+      .edge { fill: none; stroke: #52647a; stroke-width: 1.7; marker-end: url(#arrow); }
+      .composition { fill: none; stroke: #52647a; stroke-width: 1.7; }
+      .label { font-size: 12px; fill: #52647a; }
+    </style>
+  </defs>
+
+  <rect width="1500" height="820" fill="#fff"/>
+  <text class="title" x="48" y="48">Itadaki — Repository Structure</text>
+  <text class="subtitle" x="48" y="74">Service dependencies, repository interfaces, domain entities, and persistence</text>
+
+  <rect class="package" x="40" y="110" width="350" height="620"/>
+  <text class="package-title" x="65" y="150">Application services</text>
+  <rect class="package" x="450" y="110" width="390" height="620"/>
+  <text class="package-title" x="475" y="150">Repositories</text>
+  <rect class="package" x="900" y="110" width="340" height="620"/>
+  <text class="package-title" x="925" y="150">Domain entities</text>
+  <rect class="package" x="1300" y="110" width="160" height="620"/>
+  <text class="package-title" x="1325" y="150">Database</text>
+
+  <!-- Relationships -->
+  <path class="edge" d="M350 280 H490"/>
+  <path class="edge" d="M350 500 H420 V330 H490"/>
+  <path class="edge" d="M350 500 H440 V550 H490"/>
+  <path class="edge" d="M800 285 H940"/>
+  <path class="edge" d="M800 550 H880 V650 H940"/>
+  <path class="edge" d="M800 285 H820 V190 H1280 V285 H1350"/>
+  <path class="edge" d="M800 550 H820 V710 H1280 V550 H1350"/>
+  <path class="composition" d="M1060 346 V435"/>
+  <path class="composition" d="M1060 330 L1069 338 L1060 346 L1051 338 Z" fill="#52647a"/>
+
+  <!-- Services -->
+  <rect class="node" x="80" y="240" width="270" height="80"/>
+  <text class="stereotype" x="215" y="264" text-anchor="middle">&lt;&lt;service&gt;&gt;</text>
+  <text class="name" x="215" y="291" text-anchor="middle">MealService</text>
+  <text class="detail" x="215" y="309" text-anchor="middle">meal persistence operations</text>
+  <rect class="node" x="80" y="460" width="270" height="80"/>
+  <text class="stereotype" x="215" y="484" text-anchor="middle">&lt;&lt;service&gt;&gt;</text>
+  <text class="name" x="215" y="511" text-anchor="middle">NutritionStatsService</text>
+  <text class="detail" x="215" y="529" text-anchor="middle">meal history and daily goals</text>
+
+  <!-- Repository interfaces -->
+  <rect class="repository" x="490" y="240" width="310" height="90"/>
+  <text class="stereotype" x="645" y="264" text-anchor="middle">&lt;&lt;Spring Data JPA&gt;&gt;</text>
+  <text class="name" x="645" y="292" text-anchor="middle">MealEntryRepository</text>
+  <text class="detail" x="645" y="313" text-anchor="middle">JpaRepository&lt;MealEntry, Long&gt;</text>
+  <rect class="repository" x="490" y="505" width="310" height="90"/>
+  <text class="stereotype" x="645" y="529" text-anchor="middle">&lt;&lt;Spring Data JPA&gt;&gt;</text>
+  <text class="name" x="645" y="557" text-anchor="middle">DailyNutritionGoalRepository</text>
+  <text class="detail" x="645" y="578" text-anchor="middle">JpaRepository&lt;DailyNutritionGoal, Long&gt;</text>
+
+  <!-- Domain entities -->
+  <rect class="entity" x="940" y="240" width="240" height="90"/>
+  <text class="stereotype" x="1060" y="264" text-anchor="middle">&lt;&lt;entity&gt;&gt;</text>
+  <text class="name" x="1060" y="292" text-anchor="middle">MealEntry</text>
+  <text class="detail" x="1060" y="313" text-anchor="middle">meal, image, timestamp</text>
+  <rect class="entity" x="940" y="435" width="240" height="90"/>
+  <text class="stereotype" x="1060" y="458" text-anchor="middle">&lt;&lt;entity&gt;&gt;</text>
+  <text class="name" x="1060" y="484" text-anchor="middle">MealAnalysis</text>
+  <text class="detail" x="1060" y="512" text-anchor="middle">analysis attempt and nutrition data</text>
+  <rect class="entity" x="940" y="610" width="240" height="80"/>
+  <text class="stereotype" x="1060" y="634" text-anchor="middle">&lt;&lt;entity&gt;&gt;</text>
+  <text class="name" x="1060" y="662" text-anchor="middle">DailyNutritionGoal</text>
+
+  <!-- Database -->
+  <path class="database" d="M1350 260 C1350 240 1450 240 1450 260 V570 C1450 590 1350 590 1350 570 Z"/>
+  <ellipse class="database" cx="1400" cy="260" rx="50" ry="15"/>
+  <text class="name" x="1400" y="405" text-anchor="middle">H2</text>
+  <text class="detail" x="1400" y="430" text-anchor="middle">JPA persistence</text>
+
+  <!-- Relationship labels -->
+  <text class="label" x="390" y="268">uses</text>
+  <text class="label" x="397" y="487">reads meals</text>
+  <text class="label" x="397" y="544">manages goals</text>
+  <text class="label" x="1080" y="400">1 — 0..*</text>
+  <text class="label" x="1220" y="184">JPA</text>
+  <text class="label" x="1220" y="705">JPA</text>
+</svg>

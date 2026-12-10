@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1160" viewBox="0 0 1800 1160" role="img" aria-labelledby="title description">
+  <title id="title">Itadaki service UML diagram</title>
+  <desc id="description">UML overview of the Itadaki REST controllers, application services, AI provider routing, persistence repositories, entities, and external AI services.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#52647a"/>
+    </marker>
+    <marker id="inherit" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1 L11,5 L1,9 Z" fill="#fff" stroke="#52647a" stroke-width="1.2"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #172b4d; }
+      .title { font-size: 30px; font-weight: 700; }
+      .subtitle { font-size: 14px; fill: #52647a; }
+      .package { fill: #f7f9fc; stroke: #9aabc0; stroke-width: 1.5; rx: 12; }
+      .package-label { font-size: 17px; font-weight: 700; fill: #36506e; }
+      .node { fill: #fff; stroke: #52647a; stroke-width: 1.5; rx: 8; }
+      .node-ai { fill: #f2f7ff; stroke: #5279ad; stroke-width: 1.5; rx: 8; }
+      .node-title { font-size: 15px; font-weight: 700; }
+      .stereotype { font-size: 11px; fill: #62758a; }
+      .detail { font-size: 12px; fill: #52647a; }
+      .edge { fill: none; stroke: #52647a; stroke-width: 1.7; marker-end: url(#arrow); }
+      .realize { fill: none; stroke: #52647a; stroke-width: 1.7; stroke-dasharray: 6 4; marker-end: url(#inherit); }
+      .edge-label { font-size: 11px; fill: #52647a; }
+      .external { fill: #fff8e8; stroke: #b89045; stroke-width: 1.5; rx: 8; }
+      .storage { fill: #eef8f1; stroke: #528463; stroke-width: 1.5; rx: 8; }
+    </style>
+  </defs>
+
+  <rect width="1800" height="1160" fill="#fff"/>
+  <text class="title" x="48" y="46">Itadaki — Service UML</text>
+  <text class="subtitle" x="48" y="70">Controllers, application services, AI provider routing, and persistence dependencies</text>
+
+  <!-- Package boundaries -->
+  <rect class="package" x="40" y="100" width="300" height="555"/>
+  <text class="package-label" x="60" y="132">REST API</text>
+  <rect class="package" x="380" y="100" width="500" height="1015"/>
+  <text class="package-label" x="400" y="132">Application services</text>
+  <rect class="package" x="920" y="100" width="390" height="850"/>
+  <text class="package-label" x="940" y="132">Persistence</text>
+  <rect class="package" x="1350" y="100" width="410" height="410"/>
+  <text class="package-label" x="1370" y="132">External AI providers</text>
+
+  <!-- Relationships behind nodes -->
+  <path class="edge" d="M310 198 H420"/>
+  <path class="edge" d="M310 348 H420"/>
+  <path class="edge" d="M310 498 H420"/>
+  <path class="edge" d="M800 198 H940"/>
+  <path class="edge" d="M800 198 H860 V800 H830"/>
+  <path class="edge" d="M800 348 H900 V218 H940"/>
+  <path class="edge" d="M800 348 H920 V378 H940"/>
+  <path class="edge" d="M640 545 V620"/>
+  <path class="realize" d="M640 700 V760"/>
+  <path class="edge" d="M830 660 H845 V895 H520 V915"/>
+  <path class="edge" d="M830 660 H855 V900 H740 V915"/>
+  <path class="realize" d="M520 915 V878 H640 V840"/>
+  <path class="realize" d="M740 915 V878 H640 V840"/>
+  <path class="edge" d="M620 955 H1325 V238 H1380"/>
+  <path class="edge" d="M840 975 H1335 V398 H1380"/>
+  <path class="edge" d="M520 995 V1030"/>
+  <path class="edge" d="M1110 535 V580"/>
+  <path class="edge" d="M1110 250 V445"/>
+  <path class="edge" d="M1280 370 H1290 V697 H1250"/>
+  <path class="edge" d="M1280 210 H1300 V840 H1285 V855"/>
+  <path class="edge" d="M1280 370 H1320 V820 H1285 V855"/>
+  <path class="edge" d="M800 498 H870 V900 H740 V915"/>
+  <path class="edge" d="M740 995 H630 V1060 H620"/>
+
+  <!-- REST API nodes -->
+  <rect class="node" x="70" y="165" width="240" height="66"/>
+  <text class="stereotype" x="190" y="185" text-anchor="middle">&lt;&lt;controller&gt;&gt;</text>
+  <text class="node-title" x="190" y="209" text-anchor="middle">MealController</text>
+  <rect class="node" x="70" y="315" width="240" height="66"/>
+  <text class="stereotype" x="190" y="335" text-anchor="middle">&lt;&lt;controller&gt;&gt;</text>
+  <text class="node-title" x="190" y="359" text-anchor="middle">NutritionController</text>
+  <rect class="node" x="70" y="465" width="240" height="66"/>
+  <text class="stereotype" x="190" y="485" text-anchor="middle">&lt;&lt;controller&gt;&gt;</text>
+  <text class="node-title" x="190" y="509" text-anchor="middle">AiStatusController</text>
+
+  <!-- Application service nodes -->
+  <rect class="node" x="420" y="155" width="380" height="86"/>
+  <text class="stereotype" x="610" y="178" text-anchor="middle">&lt;&lt;service&gt;&gt;</text>
+  <text class="node-title" x="610" y="203" text-anchor="middle">MealService</text>
+  <text class="detail" x="610" y="224" text-anchor="middle">meal history, analysis, correction</text>
+  <rect class="node" x="420" y="305" width="380" height="86"/>
+  <text class="stereotype" x="610" y="328" text-anchor="middle">&lt;&lt;service&gt;&gt;</text>
+  <text class="node-title" x="610" y="353" text-anchor="middle">NutritionStatsService</text>
+  <text class="detail" x="610" y="374" text-anchor="middle">nutrition summaries and daily goals</text>
+  <rect class="node" x="420" y="455" width="380" height="90"/>
+  <text class="stereotype" x="610" y="478" text-anchor="middle">&lt;&lt;service&gt;&gt;</text>
+  <text class="node-title" x="610" y="503" text-anchor="middle">OllamaStatusService</text>
+  <text class="detail" x="610" y="524" text-anchor="middle">provider configuration and status</text>
+
+  <rect class="node-ai" x="450" y="620" width="380" height="80"/>
+  <text class="stereotype" x="640" y="643" text-anchor="middle">&lt;&lt;primary&gt;&gt;</text>
+  <text class="node-title" x="640" y="670" text-anchor="middle">RoutingVisionNutritionAnalyzer</text>
+  <rect class="node-ai" x="450" y="760" width="380" height="80"/>
+  <text class="node-title" x="640" y="790" text-anchor="middle">VisionNutritionAnalyzer</text>
+  <text class="stereotype" x="640" y="814" text-anchor="middle">&lt;&lt;interface&gt;&gt;</text>
+
+  <rect class="node-ai" x="420" y="915" width="200" height="80"/>
+  <text class="stereotype" x="520" y="938" text-anchor="middle">&lt;&lt;service&gt;&gt;</text>
+  <text class="node-title" x="520" y="965" text-anchor="middle">OllamaVisionNutritionAnalyzer</text>
+  <rect class="node-ai" x="640" y="915" width="200" height="80"/>
+  <text class="stereotype" x="740" y="938" text-anchor="middle">&lt;&lt;service&gt;&gt;</text>
+  <text class="node-title" x="740" y="965" text-anchor="middle">GroqVisionNutritionAnalyzer</text>
+  <rect class="node" x="420" y="1030" width="200" height="60"/>
+  <text class="stereotype" x="520" y="1051" text-anchor="middle">&lt;&lt;utility&gt;&gt;</text>
+  <text class="node-title" x="520" y="1075" text-anchor="middle">NutritionAiSupport</text>
+
+  <!-- Persistence nodes -->
+  <rect class="node" x="940" y="170" width="340" height="80"/>
+  <text class="stereotype" x="1110" y="193" text-anchor="middle">&lt;&lt;Spring Data JPA&gt;&gt;</text>
+  <text class="node-title" x="1110" y="220" text-anchor="middle">MealEntryRepository</text>
+  <rect class="node" x="940" y="330" width="340" height="80"/>
+  <text class="stereotype" x="1110" y="353" text-anchor="middle">&lt;&lt;Spring Data JPA&gt;&gt;</text>
+  <text class="node-title" x="1110" y="380" text-anchor="middle">DailyNutritionGoalRepository</text>
+  <rect class="storage" x="970" y="445" width="280" height="90"/>
+  <text class="stereotype" x="1110" y="469" text-anchor="middle">&lt;&lt;entity&gt;&gt;</text>
+  <text class="node-title" x="1110" y="495" text-anchor="middle">MealEntry</text>
+  <text class="detail" x="1110" y="517" text-anchor="middle">1 meal contains 0..* analyses</text>
+  <rect class="storage" x="970" y="580" width="280" height="45"/>
+  <text class="node-title" x="1110" y="609" text-anchor="middle">MealAnalysis</text>
+  <rect class="storage" x="970" y="665" width="280" height="65"/>
+  <text class="stereotype" x="1110" y="687" text-anchor="middle">&lt;&lt;entity&gt;&gt;</text>
+  <text class="node-title" x="1110" y="713" text-anchor="middle">DailyNutritionGoal</text>
+  <rect class="storage" x="1015" y="855" width="270" height="70"/>
+  <text class="node-title" x="1150" y="884" text-anchor="middle">H2 database</text>
+  <text class="detail" x="1150" y="906" text-anchor="middle">Spring Data JPA persistence</text>
+
+  <!-- External provider nodes -->
+  <rect class="external" x="1380" y="200" width="330" height="76"/>
+  <text class="node-title" x="1545" y="232" text-anchor="middle">Ollama</text>
+  <text class="detail" x="1545" y="254" text-anchor="middle">local multimodal model · Spring AI</text>
+  <rect class="external" x="1380" y="360" width="330" height="76"/>
+  <text class="node-title" x="1545" y="392" text-anchor="middle">Groq API</text>
+  <text class="detail" x="1545" y="414" text-anchor="middle">cloud vision model · REST</text>
+
+  <!-- Relationship labels -->
+  <text class="edge-label" x="855" y="187">reads / writes</text>
+  <text class="edge-label" x="845" y="337">reads meals</text>
+  <text class="edge-label" x="845" y="365">goals</text>
+  <text class="edge-label" x="650" y="585">provider selection</text>
+  <text class="edge-label" x="660" y="740">implements</text>
+  <text class="edge-label" x="1150" y="830">JPA</text>
+  <text class="edge-label" x="800" y="890">checks Groq setup</text>
+  <text class="edge-label" x="780" y="1048">shared prompt / parsing</text>
+</svg>
