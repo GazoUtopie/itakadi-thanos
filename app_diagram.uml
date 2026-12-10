@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Diagram>
+  <ID>JAVA</ID>
+  <OriginalElement>C:/Users/arthu/Documents/itakadi-thanos/itadaki/src/main/java/fr/epita/thanos/itadaki/service</OriginalElement>
+  <nodes>
+    <node x="84.0" y="466.0">fr.epita.thanos.itadaki.service.RoutingVisionNutritionAnalyzer</node>
+    <node x="7.0" y="286.0">fr.epita.thanos.itadaki.service.OllamaVisionNutritionAnalyzer</node>
+    <node x="513.0" y="166.0">fr.epita.thanos.itadaki.domain.MealAnalysis</node>
+    <node x="-117.0" y="586.0">fr.epita.thanos.itadaki.service.OllamaStatusService</node>
+    <node x="516.0" y="286.0">fr.epita.thanos.itadaki.service.MealService</node>
+    <node x="545.0" y="-14.0">fr.epita.thanos.itadaki.domain.MealEntry</node>
+    <node x="343.0" y="106.0">fr.epita.thanos.itadaki.repository.MealEntryRepository</node>
+    <node x="94.0" y="166.0">fr.epita.thanos.itadaki.service.VisionNutritionAnalyzer</node>
+    <node x="-145.0" y="346.0">fr.epita.thanos.itadaki.service.GroqVisionNutritionAnalyzer</node>
+    <node x="341.0" y="346.0">fr.epita.thanos.itadaki.service.NutritionStatsService</node>
+  </nodes>
+  <notes />
+  <edges>
+    <edge source="fr.epita.thanos.itadaki.service.MealService" target="fr.epita.thanos.itadaki.service.VisionNutritionAnalyzer" relationship="TO_ONE">
+      <point x="-36.5" y="-14.0" />
+      <point x="552.5" y="260.0" />
+      <point x="349.0" y="260.0" />
+      <point x="349.0" y="220.0" />
+      <point x="266.5" y="220.0" />
+      <point x="57.5" y="14.0" />
+    </edge>
+    <edge source="fr.epita.thanos.itadaki.service.RoutingVisionNutritionAnalyzer" target="fr.epita.thanos.itadaki.service.OllamaVisionNutritionAnalyzer" relationship="TO_ONE">
+      <point x="-72.5" y="-14.0" />
+      <point x="156.5" y="440.0" />
+      <point x="149.0" y="440.0" />
+      <point x="0.0" y="14.0" />
+    </edge>
+    <edge source="fr.epita.thanos.itadaki.service.RoutingVisionNutritionAnalyzer" target="fr.epita.thanos.itadaki.service.VisionNutritionAnalyzer" relationship="REALIZATION">
+      <point x="72.5" y="-14.0" />
+      <point x="301.5" y="440.0" />
+      <point x="309.0" y="440.0" />
+      <point x="309.0" y="260.0" />
+      <point x="149.0" y="260.0" />
+      <point x="149.0" y="220.0" />
+      <point x="151.5" y="220.0" />
+      <point x="-57.5" y="14.0" />
+    </edge>
+    <edge source="fr.epita.thanos.itadaki.service.MealService" target="fr.epita.thanos.itadaki.repository.MealEntryRepository" relationship="TO_ONE">
+      <point x="-36.5" y="-14.0" />
+      <point x="552.5" y="260.0" />
+      <point x="349.0" y="260.0" />
+      <point x="349.0" y="240.0" />
+      <point x="449.0" y="240.0" />
+      <point x="0.0" y="14.0" />
+    </edge>
+    <edge source="fr.epita.thanos.itadaki.service.MealService" target="fr.epita.thanos.itadaki.domain.MealAnalysis" relationship="CREATE">
+      <point x="36.5" y="-14.0" />
+      <point x="625.5" y="260.0" />
+      <point x="629.0" y="260.0" />
+      <point x="629.0" y="220.0" />
+      <point x="589.0" y="220.0" />
+      <point x="0.0" y="14.0" />
+    </edge>
+    <edge source="fr.epita.thanos.itadaki.service.NutritionStatsService" target="fr.epita.thanos.itadaki.repository.MealEntryRepository" relationship="TO_ONE">
+      <point x="0.0" y="-14.0" />
+      <point x="0.0" y="14.0" />
+    </edge>
+    <edge source="fr.epita.thanos.itadaki.service.RoutingVisionNutritionAnalyzer" target="fr.epita.thanos.itadaki.service.GroqVisionNutritionAnalyzer" relationship="TO_ONE">
+      <point x="-72.5" y="-14.0" />
+      <point x="156.5" y="440.0" />
+      <point x="149.0" y="440.0" />
+      <point x="149.0" y="400.0" />
+      <point x="-11.0" y="400.0" />
+      <point x="0.0" y="14.0" />
+    </edge>
+    <edge source="fr.epita.thanos.itadaki.domain.MealEntry" target="fr.epita.thanos.itadaki.domain.MealAnalysis" relationship="TO_MANY">
+      <point x="-32.0" y="14.0" />
+      <point x="577.0" y="80.0" />
+      <point x="589.0" y="80.0" />
+      <point x="0.0" y="-14.0" />
+    </edge>
+    <edge source="fr.epita.thanos.itadaki.service.OllamaStatusService" target="fr.epita.thanos.itadaki.service.RoutingVisionNutritionAnalyzer" relationship="TO_ONE">
+      <point x="0.0" y="-14.0" />
+      <point x="-11.0" y="560.0" />
+      <point x="29.0" y="560.0" />
+      <point x="29.0" y="420.0" />
+      <point x="156.5" y="420.0" />
+      <point x="-72.5" y="-14.0" />
+    </edge>
+    <edge source="fr.epita.thanos.itadaki.domain.MealAnalysis" target="fr.epita.thanos.itadaki.domain.MealEntry" relationship="TO_ONE">
+      <point x="0.0" y="-14.0" />
+      <point x="589.0" y="60.0" />
+      <point x="577.0" y="60.0" />
+      <point x="-32.0" y="14.0" />
+    </edge>
+    <edge source="fr.epita.thanos.itadaki.service.OllamaStatusService" target="fr.epita.thanos.itadaki.service.GroqVisionNutritionAnalyzer" relationship="TO_ONE">
+      <point x="0.0" y="-14.0" />
+      <point x="0.0" y="14.0" />
+    </edge>
+    <edge source="fr.epita.thanos.itadaki.service.OllamaVisionNutritionAnalyzer" target="fr.epita.thanos.itadaki.service.VisionNutritionAnalyzer" relationship="REALIZATION">
+      <point x="0.0" y="-14.0" />
+      <point x="149.0" y="220.0" />
+      <point x="151.5" y="220.0" />
+      <point x="-57.5" y="14.0" />
+    </edge>
+    <edge source="fr.epita.thanos.itadaki.service.GroqVisionNutritionAnalyzer" target="fr.epita.thanos.itadaki.service.VisionNutritionAnalyzer" relationship="REALIZATION">
+      <point x="0.0" y="-14.0" />
+      <point x="-11.0" y="260.0" />
+      <point x="149.0" y="260.0" />
+      <point x="149.0" y="220.0" />
+      <point x="151.5" y="220.0" />
+      <point x="-57.5" y="14.0" />
+    </edge>
+    <edge source="fr.epita.thanos.itadaki.service.MealService" target="fr.epita.thanos.itadaki.domain.MealEntry" relationship="CREATE">
+      <point x="36.5" y="-14.0" />
+      <point x="625.5" y="260.0" />
+      <point x="629.0" y="260.0" />
+      <point x="629.0" y="220.0" />
+      <point x="689.0" y="220.0" />
+      <point x="689.0" y="140.0" />
+      <point x="641.0" y="140.0" />
+      <point x="32.0" y="14.0" />
+    </edge>
+  </edges>
+  <settings layout="Hierarchic Compact" zoom="0.8981264637002342" showDependencies="true" x="282.0" y="310.0" />
+  <SelectedNodes />
+  <Categories />
+  <SCOPE>All</SCOPE>
+  <VISIBILITY>private</VISIBILITY>
+</Diagram>
+
