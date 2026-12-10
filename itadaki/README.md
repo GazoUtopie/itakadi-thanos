@@ -20,7 +20,6 @@ POC Spring Boot + Spring AI (Ollama multimodal) permettant d'analyser la photo d
    ```
    Variables optionnelles :
    - `OLLAMA_BASE_URL` (défaut : `http://localhost:11434`)
-   - `ITADAKI_OLLAMA_MODEL` (défaut : `gemma3:4b`)
 
 ### Option B — API Groq (modèle `qwen/qwen3.8-27b`)
 Pour ne pas saisir la clé à chaque lancement, copiez `.env.example` vers `.env` à la racine du projet (à côté de `pom.xml`), puis renseignez `GROQ_API_KEY` dans ce fichier :
@@ -28,7 +27,7 @@ Pour ne pas saisir la clé à chaque lancement, copiez `.env.example` vers `.env
 ITADAKI_AI_PROVIDER=GROQ
 GROQ_API_KEY=votre_cle_api_groq
 ```
-Le fichier `.env` est chargé automatiquement au démarrage et ignoré par Git. Ne partagez pas votre clé et ne la placez pas dans `application.properties`. Vous pouvez également fournir ces valeurs comme variables d'environnement. L'interface permet uniquement de choisir le fournisseur ; elle ne demande pas la clé.
+Le fichier `.env` est chargé automatiquement au démarrage et ignoré par Git. Ne partagez pas votre clé et ne la placez pas dans `application.properties`. Vous pouvez également fournir ces valeurs comme variables d'environnement.
 
 2. Lancer l'application :
    ```bash
